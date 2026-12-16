@@ -1,0 +1,17 @@
+{
+  "schema": "hogphi.admission.request.v1",
+  "student_id": "phimada:desk-01",
+  "home_ecosystem": "phimada",
+  "display_name": "Synthetic Student One",
+  "model": {
+    "name": "synthetic-model:1b",
+    "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "stage": "foundational",
+  "requested_at": "2026-12-16T00:00:00Z",
+  "approval": {
+    "approved_by": "example-human-operator",
+    "approval_id": "example-approval-001",
+    "approved_at": "2026-12-16T00:01:00Z"
+  }
+}
