@@ -1,0 +1,13 @@
+{
+  "name": "hogphi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HogPhi HΦ01 offline admissions and enrollment evidence",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "test": "node --test",
+    "enroll": "node src/cli.mjs enroll examples/first-student.json"
+  },
+  "license": "MIT"
+}
