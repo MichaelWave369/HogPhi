@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
-import { createEnrollment, verifyEnvelope, canonical } from './admissions.mjs';
+import { createEnrollment, verifyEnvelope, canonical, sha256 } from './admissions.mjs';
 
 async function main() {
   const [command, file, output = 'records'] = process.argv.slice(2);
@@ -17,7 +17,7 @@ async function main() {
   const directory = resolve(output);
   await mkdir(directory, { recursive: true, mode: 0o700 });
   // Keep filenames content-derived, never based on user-supplied path fields.
-  const path = join(directory, envelope.record.enrollment_id + '.json');
+  // One canonical local slot per student: different requests must not create parallel enrollments.\n  const path = join(directory, sha256(envelope.record.admission.student_id) + '.json');
   const contents = canonical(envelope) + '\n';
   try {
     await writeFile(path, contents, { flag: 'wx', mode: 0o600 });
